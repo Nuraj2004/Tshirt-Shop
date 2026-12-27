@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA CLOTHING | Premium Sri Lankan Streetwear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Syne for Streetwear Headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        alpha: {
+                            black: '#09090b',
+                            dark: '#121215',
+                            card: '#18181b',
+                            border: '#27272a',
+                            accent: '#ccff00', // Electric Lime Streetwear Accent
+                            accentHover: '#b3e600',
+                            muted: '#a1a1aa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for Dark Theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccff00;
+        }
+
+        /* Subtle Noise Texture Overlay */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Cart Drawer Transition */
+        #cart-drawer {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #cart-backdrop {
+            transition: opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="bg-alpha-black text-white font-sans antialiased selection:bg-alpha-accent selection:text-black overflow-x-hidden">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-alpha-accent text-black text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wider uppercase">
+        ⚡ Islandwide Cash on Delivery Available • Free Shipping on Orders Over Rs. 8,500 ⚡
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-alpha-black/85 backdrop-blur-md border-b border-alpha-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-9 h-9 bg-alpha-accent text-black font-display font-extrabold text-xl flex items-center justify-center rounded-lg group-hover:rotate-6 transition-transform">
+                    A
+                </div>
+                <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
+                    ALPHA<span class="text-alpha-accent">.</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-alpha-muted">
+                <a href="#collection" class="hover:text-white transition-colors">Collection</a>
+                <a href="#quality" class="hover:text-white transition-colors">Fabric & Craft</a>
+                <a href="#story" class="hover:text-white transition-colors">Our Story</a>
+                <button onclick="openSizeModal()" class="hover:text-alpha-accent transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-ruler-horizontal text-xs"></i> Size Guide
+                </button>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="openSizeModal()" class="md:hidden text-alpha-muted hover:text-white p-2 rounded-lg border border-alpha-border text-xs font-medium">
+                    Size Guide
+                </button>
+                <button onclick="toggleCart(true)" class="relative bg-alpha-card hover:bg-alpha-border border border-alpha-border text-white px-4 py-2.5 rounded-xl flex items-center gap-2.5 transition-all active:scale-95">
+                    <i class="fa-solid fa-bag-shopping text-alpha-accent"></i>
+                    <span class="text-sm font-semibold hidden sm:inline">Bag</span>
+                    <span id="cart-badge" class="bg-alpha-accent text-black text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-grid-pattern border-b border-alpha-border overflow-hidden">
+        <!-- Ambient Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-alpha-accent/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-alpha-card border border-alpha-border text-xs font-semibold tracking-wider uppercase text-alpha-accent">
+                        <span class="w-2 h-2 rounded-full bg-alpha-accent animate-pulse"></span>
+                        Drop 04 — Colombo Street Culture
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05]">
+                        REDEFINE YOUR <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-alpha-accent">EVERYDAY ARMOR.</span>
+                    </h1>
+                    
+                    <p class="text-alpha-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Engineered in Sri Lanka for the bold. Heavyweight 220 GSM combed cotton, drop-shoulder silhouettes, and high-density prints built to outlast trends.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#collection" class="w-full sm:w-auto bg-alpha-accent hover:bg-alpha-accentHover text-black font-bold px-8 py-4 rounded-xl text-sm uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-lg shadow-alpha-accent/20 text-center">
+                            Shop Latest Drop <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <button onclick="openSizeModal()" class="w-full sm:w-auto bg-alpha-card hover:bg-alpha-border border border-alpha-border text-white font-semibold px-7 py-4 rounded-xl text-sm uppercase tracking-wider transition-all text-center">
+                            View Size Chart
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-alpha-border/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-white">220 GSM</p>
+                            <p class="text-xs text-alpha-muted">Heavy Combed Cotton</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-white">2-4 DAYS</p>
+                            <p class="text-xs text-alpha-muted">Islandwide Courier</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-white">COD</p>
+                            <p class="text-xs text-alpha-muted">Pay on Delivery</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Featured Visual Showcase (Custom SVG Streetwear Mockup) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-gradient-to-b from-alpha-card to-alpha-dark border border-alpha-border rounded-3xl p-8 shadow-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-alpha-accent/15 text-alpha-accent text-xs font-bold px-3 py-1 rounded-full border border-alpha-accent/30">BESTSELLER</span>
+                            <span class="text-xs text-alpha-muted font-mono">OVERSIZED FIT</span>
+                        </div>
+                        
+                        <!-- Hero T-Shirt SVG Illustration -->
+                        <div class="py-4 flex justify-center">
+                            <svg viewBox="0 0 320 340" class="w-64 sm:w-72 h-auto drop-shadow-[0_20px_25px_rgba(0,0,0,0.8)]">
+                                <!-- T-Shirt Base -->
+                                <path d="M95 35 L125 22 Q160 38 195 22 L225 35 L295 85 L265 140 L225 115 L225 315 L95 315 L95 115 L55 140 L25 85 Z" fill="#18181b" stroke="#3f3f46" stroke-width="2.5"/>
+                                <!-- Collar Ribbing -->
+                                <path d="M123 23 Q160 46 197 23 Q192 34 160 52 Q128 34 123 23 Z" fill="#09090b" stroke="#3f3f46" stroke-width="1.5"/>
+                                <!-- Sleeve Seam Lines -->
+                                <line x1="95" y1="35" x2="95" y2="115" stroke="#27272a" stroke-width="2" stroke-dasharray="4 3"/>
+                                <line x1="225" y1="35" x2="225" y2="115" stroke="#27272a" stroke-width="2" stroke-dasharray="4 3"/>
+                                <!-- Streetwear Chest Graphic -->
+                                <rect x="122" y="95" width="76" height="92" rx="4" fill="#09090b" stroke="#ccff00" stroke-width="1.5"/>
+                                <circle cx="160" cy="132" r="18" fill="none" stroke="#ccff00" stroke-width="2"/>
+                                <path d="M152 138 L160 122 L168 138 M155 133 L165 133" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                                <text x="160" y="168" fill="#ccff00" font-family="Syne, sans-serif" font-weight="800" font-size="11" text-anchor="middle" letter-spacing="2">ALPHA</text>
+                                <text x="160" y="179" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="6.5" text-anchor="middle" letter-spacing="1.5">COLOMBO • LK</text>
+                            </svg>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-alpha-border flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Shadow Syndicate Tee</h3>
+                                <p class="text-alpha-accent font-display font-bold text-xl">Rs. 3,450</p>
+                            </div>
+                            <a href="#collection" class="bg-white hover:bg-alpha-accent text-black font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-colors">
+                                Select Size
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Fabric & Craft Highlights -->
+    <section id="quality" class="py-12 bg-alpha-dark border-b border-alpha-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-alpha-card/60 border border-alpha-border p-6 rounded-2xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-alpha-accent/10 text-alpha-accent flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm uppercase tracking-wide">220 GSM Heavyweight</h4>
+                        <p class="text-xs text-alpha-muted mt-1 leading-relaxed">100% bio-washed combed cotton engineered for Sri Lanka's tropical climate without losing structure.</p>
+                    </div>
+                </div>
+
+                <div class="bg-alpha-card/60 border border-alpha-border p-6 rounded-2xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-alpha-accent/10 text-alpha-accent flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm uppercase tracking-wide">Puff & Screen Prints</h4>
+                        <p class="text-xs text-alpha-muted mt-1 leading-relaxed">Crack-resistant high-density inks cured at industrial temperatures for 50+ washes.</p>
+                    </div>
+                </div>
+
+                <div class="bg-alpha-card/60 border border-alpha-border p-6 rounded-2xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-alpha-accent/10 text-alpha-accent flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm uppercase tracking-wide">Islandwide COD</h4>
+                        <p class="text-xs text-alpha-muted mt-1 leading-relaxed">Fast delivery to Colombo, Kandy, Galle, Jaffna & across all 25 districts with Cash on Delivery.</p>
+                    </div>
+                </div>
+
+                <div class="bg-alpha-card/60 border border-alpha-border p-6 rounded-2xl flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-alpha-accent/10 text-alpha-accent flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm uppercase tracking-wide">7-Day Size Exchange</h4>
+                        <p class="text-xs text-alpha-muted mt-1 leading-relaxed">Wrong fit? Easily swap sizes within 7 days of receiving your order hassle-free.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- T-Shirt Collection Section -->
+    <section id="collection" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header & Category Filter -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-alpha-accent text-xs font-bold uppercase tracking-widest">Season 2026</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-1">THE COLLECTION</h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button data-category="all" class="filter-btn active bg-alpha-accent text-black font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                        All Drops
+                    </button>
+                    <button data-category="Oversized Streetwear" class="filter-btn bg-alpha-card hover:bg-alpha-border text-alpha-muted hover:text-white border border-alpha-border font-semibold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                        Oversized Tees
+                    </button>
+                    <button data-category="Graphic Printed" class="filter-btn bg-alpha-card hover:bg-alpha-border text-alpha-muted hover:text-white border border-alpha-border font-semibold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                        Graphic Printed
+                    </button>
+                    <button data-category="Minimalist Essential" class="filter-btn bg-alpha-card hover:bg-alpha-border text-alpha-muted hover:text-white border border-alpha-border font-semibold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                        Minimalist
+                    </button>
+                    <button data-category="Limited Edition" class="filter-btn bg-alpha-card hover:bg-alpha-border text-alpha-muted hover:text-white border border-alpha-border font-semibold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                        Limited Edition
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid (Injected by JavaScript) -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Products render here -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section id="story" class="py-16 sm:py-24 bg-alpha-dark border-y border-alpha-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <div class="bg-alpha-card border border-alpha-border rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-alpha-accent/10 rounded-full blur-2xl"></div>
+                        <span class="font-mono text-xs text-alpha-accent uppercase tracking-widest">EST. 2024 • SRI LANKA</span>
+                        <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3 leading-tight">
+                            BORN ON THE STREETS OF COLOMBO.
+                        </h3>
+                        <p class="text-alpha-muted text-sm sm:text-base mt-4 leading-relaxed">
+                            Alpha Clothing started with a simple frustration: finding true heavyweight, drop-shoulder streetwear in Sri Lanka that didn't shrink or fade after two washes. 
+                        </p>
+                        <p class="text-alpha-muted text-sm sm:text-base mt-4 leading-relaxed">
+                            Every piece is custom-milled, cut, and printed locally in small batches—ensuring zero mass-produced compromise and authentic street credibility for creators, skaters, and dreamers across the island.
+                        </p>
+                        <div class="mt-8 flex items-center gap-4">
+                            <div class="px-4 py-2 bg-alpha-black border border-alpha-border rounded-xl">
+                                <span class="block font-display font-bold text-lg text-alpha-accent">100%</span>
+                                <span class="text-[11px] text-alpha-muted uppercase">Local Craft</span>
+                            </div>
+                            <div class="px-4 py-2 bg-alpha-black border border-alpha-border rounded-xl">
+                                <span class="block font-display font-bold text-lg text-alpha-accent">4,500+</span>
+                                <span class="text-[11px] text-alpha-muted uppercase">Happy Riders</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Reviews -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-alpha-accent text-xs font-bold uppercase tracking-widest">Verified Buyers</span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">STREET VERDICT</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-alpha-card border border-alpha-border p-6 rounded-2xl">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-alpha-accent text-black font-bold text-xs flex items-center justify-center">KP</div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">Kavindu Perera</p>
+                                        <p class="text-[11px] text-alpha-muted">Colombo 05 • Verified COD Order</p>
+                                    </div>
+                                </div>
+                                <div class="text-alpha-accent text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                "The 220 GSM fabric feels insane! Ordered the Shadow Syndicate Oversized tee in L and the drop-shoulder drape is spot on. Delivered in 2 days."
+                            </p>
+                        </div>
+
+                        <div class="bg-alpha-card border border-alpha-border p-6 rounded-2xl">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-zinc-700 text-white font-bold text-xs flex items-center justify-center">DF</div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">Dinithi Fernando</p>
+                                        <p class="text-[11px] text-alpha-muted">Kandy • Verified COD Order</p>
+                                    </div>
+                                </div>
+                                <div class="text-alpha-accent text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                "Super easy ordering via WhatsApp and the puff print quality is top tier. Definitely grabbing the Limited Edition Yaka tee next!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-alpha-black pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-alpha-border">
+                <div class="md:col-span-2 space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-alpha-accent text-black font-display font-extrabold text-lg flex items-center justify-center rounded-lg">
+                            A
+                        </div>
+                        <span class="font-display font-extrabold text-xl tracking-tight">
+                            ALPHA<span class="text-alpha-accent">.</span> CLOTHING
+                        </span>
+                    </a>
+                    <p class="text-sm text-alpha-muted max-w-sm leading-relaxed">
+                        Premium heavyweight streetwear crafted in Sri Lanka. Designed for comfort, built for statement.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-alpha-card border border-alpha-border hover:border-alpha-accent hover:text-alpha-accent flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-alpha-card border border-alpha-border hover:border-alpha-accent hover:text-alpha-accent flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-alpha-card border border-alpha-border hover:border-alpha-accent hover:text-alpha-accent flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/94770000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-alpha-card border border-alpha-border hover:border-alpha-accent hover:text-alpha-accent flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-alpha-muted">
+                        <li><a href="#collection" class="hover:text-alpha-accent transition-colors">Shop All Tees</a></li>
+                        <li><button onclick="openSizeModal()" class="hover:text-alpha-accent transition-colors">Size Guide (Inches)</button></li>
+                        <li><a href="#quality" class="hover:text-alpha-accent transition-colors">Fabric & Wash Care</a></li>
+                        <li><a href="#story" class="hover:text-alpha-accent transition-colors">About Alpha</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Contact & Studio</h4>
+                    <ul class="space-y-2.5 text-sm text-alpha-muted">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-alpha-accent mt-1"></i>
+                            <span>No. 42, Galle Road, Colombo 03, Sri Lanka</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-alpha-accent"></i>
+                            <span>+94 77 000 0000</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-envelope text-alpha-accent"></i>
+                            <span>orders@alphaclothing.lk</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alpha-muted">
+                <p>&copy; 2026 Alpha Clothing Sri Lanka. All rights reserved.</p>
+                <p>Payments Supported: <span class="text-white font-medium">Cash on Delivery (COD) • Bank Transfer</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- INTERACTIVE SIZE CHART MODAL               -->
+    <!-- ========================================== -->
+    <div id="size-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-alpha-card border border-alpha-border rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeSizeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-alpha-black border border-alpha-border text-alpha-muted hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-alpha-accent text-xs font-bold uppercase tracking-widest">Fit Guide</span>
+            <h3 class="font-display font-extrabold text-2xl text-white mt-1">OVERSIZED TEE SIZE CHART</h3>
+            <p class="text-xs text-alpha-muted mt-1">All measurements are in <strong class="text-white">Inches</strong>. Our tees feature a relaxed drop-shoulder fit.</p>
+
+            <div class="mt-6 overflow-x-auto rounded-2xl border border-alpha-border">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-alpha-black text-alpha-accent uppercase text-xs font-bold">
+                        <tr>
+                            <th class="py-3.5 px-4">Size</th>
+                            <th class="py-3.5 px-4">Chest (Width)</th>
+                            <th class="py-3.5 px-4">Length</th>
+                            <th class="py-3.5 px-4">Shoulder</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-alpha-border text-zinc-300">
+                        <tr class="hover:bg-alpha-black/40">
+                            <td class="py-3 px-4 font-bold text-white">S</td>
+                            <td class="py-3 px-4">21.0"</td>
+                            <td class="py-3 px-4">27.5"</td>
+                            <td class="py-3 px-4">20.0"</td>
+                        </tr>
+                        <tr class="hover:bg-alpha-black/40">
+                            <td class="py-3 px-4 font-bold text-white">M</td>
+                            <td class="py-3 px-4">22.0"</td>
+                            <td class="py-3 px-4">28.5"</td>
+                            <td class="py-3 px-4">21.0"</td>
+                        </tr>
+                        <tr class="hover:bg-alpha-black/40">
+                            <td class="py-3 px-4 font-bold text-white">L</td>
+                            <td class="py-3 px-4">23.0"</td>
+                            <td class="py-3 px-4">29.5"</td>
+                            <td class="py-3 px-4">22.0"</td>
+                        </tr>
+                        <tr class="hover:bg-alpha-black/40">
+                            <td class="py-3 px-4 font-bold text-white">XL</td>
+                            <td class="py-3 px-4">24.5"</td>
+                            <td class="py-3 px-4">30.5"</td>
+                            <td class="py-3 px-4">23.0"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-5 p-3.5 rounded-xl bg-alpha-black border border-alpha-border text-xs text-alpha-muted flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-info text-alpha-accent mt-0.5"></i>
+                <span>Tip: Stick to your regular size for an oversized streetwear drape, or size down one size for a standard boxy fit.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OVER SHOPPING CART & CHECKOUT DRAWER -->
+    <!-- ========================================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden opacity-0"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-alpha-dark border-l border-alpha-border shadow-2xl transform translate-x-full flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 sm:p-6 border-b border-alpha-border flex items-center justify-between bg-alpha-black">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-alpha-accent text-lg"></i>
+                <h3 class="font-display font-bold text-lg uppercase tracking-wide">Your Alpha Bag</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-alpha-card border border-alpha-border text-alpha-muted hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+            
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="space-y-4">
+                <!-- Dynamic Cart Items Render Here -->
+            </div>
+
+            <!-- Checkout Form (Shown when cart has items) -->
+            <div id="checkout-section" class="hidden pt-6 border-t border-alpha-border space-y-4">
+                <h4 class="font-display font-bold text-sm uppercase tracking-wider text-alpha-accent">Delivery Details (Sri Lanka)</h4>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-alpha-muted mb-1">Full Name *</label>
+                        <input type="text" id="cust-name" placeholder="e.g. Kasun Rajapaksa" class="w-full bg-alpha-black border border-alpha-border focus:border-alpha-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-alpha-muted mb-1">Phone / WhatsApp *</label>
+                            <input type="tel" id="cust-phone" placeholder="077 123 4567" class="w-full bg-alpha-black border border-alpha-border focus:border-alpha-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-alpha-muted mb-1">City / District *</label>
+                            <input type="text" id="cust-city" placeholder="e.g. Colombo / Kandy" class="w-full bg-alpha-black border border-alpha-border focus:border-alpha-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-alpha-muted mb-1">Full Delivery Address *</label>
+                        <textarea id="cust-address" rows="2" placeholder="House No, Street Name, Town..." class="w-full bg-alpha-black border border-alpha-border focus:border-alpha-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div>
+                        <label class="block text-xs text-alpha-muted mb-1.5">Payment Method</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="Cash on Delivery (COD)" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-alpha-black border border-alpha-border peer-checked:border-alpha-accent peer-checked:bg-alpha-accent/10 text-center transition-all">
+                                    <i class="fa-solid fa-hand-holding-dollar text-alpha-accent block mb-1"></i>
+                                    <span class="text-xs font-bold text-white">Cash on Delivery</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="Bank Transfer" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-alpha-black border border-alpha-border peer-checked:border-alpha-accent peer-checked:bg-alpha-accent/10 text-center transition-all">
+                                    <i class="fa-solid fa-building-columns text-alpha-accent block mb-1"></i>
+                                    <span class="text-xs font-bold text-white">Bank Transfer</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Confirmation Box (Shown after placing order) -->
+            <div id="order-success-box" class="hidden bg-alpha-card border border-alpha-accent/50 rounded-2xl p-5 text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-alpha-accent text-black flex items-center justify-center mx-auto text-xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="font-display font-bold text-lg text-white">Order Summary Ready!</h4>
+                <p id="order-summary-text" class="text-xs text-alpha-muted leading-relaxed"></p>
+                <div class="pt-2 flex flex-col gap-2">
+                    <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Send Order via WhatsApp
+                    </a>
+                    <button onclick="resetAfterOrder()" class="text-xs text-alpha-muted hover:text-white underline py-1">
+                        Clear Bag & Continue Shopping
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Drawer Footer Totals & Checkout Buttons -->
+        <div id="cart-footer" class="hidden p-5 sm:p-6 border-t border-alpha-border bg-alpha-black space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-alpha-muted">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-alpha-muted">
+                    <span>Islandwide Delivery</span>
+                    <span id="cart-shipping">Rs. 400</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-alpha-border">
+                    <span>Total Payable</span>
+                    <span id="cart-total" class="text-alpha-accent font-display text-lg">Rs. 0</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="processOrder('whatsapp')" class="w-full bg-alpha-accent hover:bg-alpha-accentHover text-black font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-alpha-accent/20">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Order via WhatsApp
+                </button>
+                <button onclick="processOrder('instant')" class="w-full bg-alpha-card hover:bg-alpha-border border border-alpha-border text-white font-semibold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all">
+                    Confirm On-Page Order
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Custom Toast Notification (Replaces alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-alpha-card border border-alpha-accent text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-alpha-accent"></i>
+        <span id="toast-message">Added to bag!</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC                          -->
+    <!-- ========================================== -->
+    <script>
+        // Store WhatsApp Number (Replace with your actual Sri Lankan business WhatsApp number in 947XXXXXXXX format)
+        const STORE_WHATSAPP_NUMBER = "94770000000";
+
+        // Product Catalog Data with Custom SVG Mockup Configurations
+        const products = [
+            {
+                id: "alpha-01",
+                name: "Shadow Syndicate Oversized Tee",
+                category: "Oversized Streetwear",
+                price: 3450,
+                badge: "BESTSELLER",
+                gsm: "220 GSM",
+                shirtColor: "#18181b",
+                strokeColor: "#3f3f46",
+                accentColor: "#ccff00",
+                graphicType: "syndicate",
+                description: "Drop-shoulder jet black heavyweight tee with neon lime chest emblem."
+            },
+            {
+                id: "alpha-02",
+                name: "Cyber Yaka Graphic Tee",
+                category: "Graphic Printed",
+                price: 3850,
+                badge: "NEW DROP",
+                gsm: "220 GSM",
+                shirtColor: "#111827",
+                strokeColor: "#374151",
+                accentColor: "#f43f5e",
+                graphicType: "yaka",
+                description: "Futuristic Sri Lankan Raksha mask geometric puff-print artwork."
+            },
+            {
+                id: "alpha-03",
+                name: "Bone White Essential Boxy Tee",
+                category: "Minimalist Essential",
+                price: 2950,
+                badge: "ESSENTIAL",
+                gsm: "200 GSM",
+                shirtColor: "#e4e4e7",
+                strokeColor: "#a1a1aa",
+                accentColor: "#09090b",
+                graphicType: "minimal",
+                description: "Clean off-white heavyweight cotton with tonal chest embroidery."
+            },
+            {
+                id: "alpha-04",
+                name: "Colombo Midnight Limited Edition",
+                category: "Limited Edition",
+                price: 4200,
+                badge: "LIMITED • 50 PCS",
+                gsm: "240 GSM",
+                shirtColor: "#09090b",
+                strokeColor: "#27272a",
+                accentColor: "#a855f7",
+                graphicType: "limited",
+                description: "Ultra-heavy 240 GSM washed charcoal tee with serialized drop tag."
+            },
+            {
+                id: "alpha-05",
+                name: "Acid Sage Oversized Drop Tee",
+                category: "Oversized Streetwear",
+                price: 3500,
+                badge: "TRENDING",
+                gsm: "220 GSM",
+                shirtColor: "#273028",
+                strokeColor: "#3f4d40",
+                accentColor: "#ccff00",
+                graphicType: "syndicate",
+                description: "Earthy olive-sage streetwear silhouette with crisp chest print."
+            },
+            {
+                id: "alpha-06",
+                name: "Kandy Drift Graphic Tee",
+                category: "Graphic Printed",
+                price: 3750,
+                badge: "GRAPHIC",
+                gsm: "220 GSM",
+                shirtColor: "#1e1b2e",
+                strokeColor: "#3b3556",
+                accentColor: "#38bdf8",
+                graphicType: "yaka",
+                description: "JDM x Hill Country street culture inspired high-density screen print."
+            },
+            {
+                id: "alpha-07",
+                name: "Obsidian Core Minimalist Tee",
+                category: "Minimalist Essential",
+                price: 2950,
+                badge: "CORE",
+                gsm: "200 GSM",
+                shirtColor: "#141416",
+                strokeColor: "#2e2e32",
+                accentColor: "#ffffff",
+                graphicType: "minimal",
+                description: "Everyday stealth black essential with subtle woven hem label."
+            },
+            {
+                id: "alpha-08",
+                name: "Volt 001 Collector's Edition",
+                category: "Limited Edition",
+                price: 4400,
+                badge: "RARE DROP",
+                gsm: "240 GSM",
+                shirtColor: "#1c1917",
+                strokeColor: "#44403c",
+                accentColor: "#ccff00",
+                graphicType: "limited",
+                description: "Acid-washed espresso heavy cotton with metallic lime detailing."
+            }
+        ];
+
+        // Cart State & Selected Sizes per Product
+        let cart = [];
+        let selectedSizes = {};
+        products.forEach(p => selectedSizes[p.id] = "L"); // Default selected size is L
+
+        // Helper: Format Currency in LKR
+        function formatLKR(amount) {
+            return "Rs. " + amount.toLocaleString("en-LK");
+        }
+
+        // Helper: Generate Clean Custom SVG T-Shirt Mockup per Product
+        function generateShirtSVG(product) {
+            let graphicSVG = "";
+            if (product.graphicType === "syndicate") {
+                graphicSVG = `
+                    <rect x="128" y="98" width="64" height="74" rx="4" fill="none" stroke="${product.accentColor}" stroke-width="1.5"/>
+                    <circle cx="160" cy="126" r="14" fill="none" stroke="${product.accentColor}" stroke-width="2"/>
+                    <text x="160" y="158" fill="${product.accentColor}" font-family="Syne, sans-serif" font-weight="800" font-size="10" text-anchor="middle" letter-spacing="1.5">ALPHA</text>
+                `;
+            } else if (product.graphicType === "yaka") {
+                graphicSVG = `
+                    <polygon points="160,95 190,125 160,175 130,125" fill="none" stroke="${product.accentColor}" stroke-width="2"/>
+                    <circle cx="150" cy="125" r="4" fill="${product.accentColor}"/>
+                    <circle cx="170" cy="125" r="4" fill="${product.accentColor}"/>
+                    <path d="M148 142 Q160 152 172 142" stroke="${product.accentColor}" stroke-width="2" fill="none"/>
+                `;
+            } else if (product.graphicType === "minimal") {
+                graphicSVG = `
+                    <text x="188" y="112" fill="${product.accentColor}" font-family="Syne, sans-serif" font-weight="800" font-size="9" text-anchor="middle" letter-spacing="1">ALPHA.</text>
+                `;
+            } else {
+                graphicSVG = `
+                    <rect x="124" y="102" width="72" height="24" fill="${product.accentColor}"/>
+                    <text x="160" y="118" fill="#09090b" font-family="Syne, sans-serif" font-weight="800" font-size="11" text-anchor="middle" letter-spacing="1">LTD // 04</text>
+                    <text x="160" y="142" fill="${product.accentColor}" font-family="monospace" font-size="8" text-anchor="middle">240 GSM HEAVY</text>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 320 330" class="w-44 h-44 mx-auto drop-shadow-xl transition-transform duration-300 group-hover:scale-105">
+                    <path d="M95 35 L125 22 Q160 38 195 22 L225 35 L295 85 L265 140 L225 115 L225 310 L95 310 L95 115 L55 140 L25 85 Z" fill="${product.shirtColor}" stroke="${product.strokeColor}" stroke-width="2.5"/>
+                    <path d="M123 23 Q160 46 197 23 Q192 34 160 52 Q128 34 123 23 Z" fill="#09090b" stroke="${product.strokeColor}" stroke-width="1.5"/>
+                    <line x1="95" y1="35" x2="95" y2="115" stroke="${product.strokeColor}" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <line x1="225" y1="35" x2="225" y2="115" stroke="${product.strokeColor}" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    ${graphicSVG}
+                </svg>
+            `;
+        }
+
+        // Render Product Collection Grid
+        function renderProducts(filterCategory = "all") {
+            const grid = document.getElementById("product-grid");
+            const filtered = filterCategory === "all" 
+                ? products 
+                : products.filter(p => p.category === filterCategory);
+
+            grid.innerHTML = filtered.map(product => {
+                const currentSize = selectedSizes[product.id] || "L";
+                const sizes = ["S", "M", "L", "XL"];
+                
+                return `
+                    <div class="group bg-alpha-card border border-alpha-border hover:border-alpha-accent/60 rounded-3xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <div>
+                            <!-- Top Badges -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-alpha-black border border-alpha-border text-alpha-accent">
+                                    ${product.badge}
+                                </span>
+                                <span class="text-[11px] font-mono text-alpha-muted">${product.gsm}</span>
+                            </div>
+
+                            <!-- SVG Tee Visual Container -->
+                            <div class="bg-alpha-black/70 border border-alpha-border/60 rounded-2xl py-6 px-4 mb-4 relative overflow-hidden">
+                                ${generateShirtSVG(product)}
+                            </div>
+
+                            <!-- Category & Title -->
+                            <p class="text-[11px] text-alpha-muted uppercase tracking-wider">${product.category}</p>
+                            <h3 class="font-bold text-white text-base sm:text-lg mt-0.5 leading-snug">${product.name}</h3>
+                            <p class="text-xs text-alpha-muted mt-1.5 line-clamp-2">${product.description}</p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-alpha-border space-y-3.5">
+                            <!-- Price & Size Guide Trigger -->
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-extrabold text-xl text-white">${formatLKR(product.price)}</span>
+                                <button onclick="openSizeModal()" class="text-[11px] text-alpha-muted hover:text-alpha-accent underline">
+                                    Size Chart
+                                </button>
+                            </div>
+
+                            <!-- Size Selector Buttons -->
+                            <div class="grid grid-cols-4 gap-1.5">
+                                ${sizes.map(size => `
+                                    <button onclick="selectProductSize('${product.id}', '${size}')" 
+                                        class="py-2 rounded-lg text-xs font-bold border transition-all ${
+                                            currentSize === size 
+                                            ? 'bg-alpha-accent text-black border-alpha-accent' 
+                                            : 'bg-alpha-black text-alpha-muted border-alpha-border hover:border-zinc-500 hover:text-white'
+                                        }">
+                                        ${size}
+                                    </button>
+                                `).join("")}
+                            </div>
+
+                            <!-- Add to Bag CTA -->
+                            <button onclick="addToCart('${product.id}')" class="w-full bg-white hover:bg-alpha-accent text-black font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-solid fa-plus"></i> Add to Bag (${currentSize})
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Select Size on a Product Card
+        function selectProductSize(productId, size) {
+            selectedSizes[productId] = size;
+            const activeBtn = document.querySelector(".filter-btn.active");
+            const activeCategory = activeBtn ? activeBtn.getAttribute("data-category") : "all";
+            renderProducts(activeCategory);
+        }
+
+        // Category Filter Event Listeners
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("active", "bg-alpha-accent", "text-black", "font-bold");
+                    b.classList.add("bg-alpha-card", "text-alpha-muted", "border", "border-alpha-border");
+                });
+                btn.classList.add("active", "bg-alpha-accent", "text-black", "font-bold");
+                btn.classList.remove("bg-alpha-card", "text-alpha-muted", "border", "border-alpha-border");
+                
+                renderProducts(btn.getAttribute("data-category"));
+            });
+        });
+
+        // Add Item to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId] || "L";
+            const cartItemKey = `${productId}-${size}`;
+
+            const existing = cart.find(item => item.key === cartItemKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: cartItemKey,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Added ${product.name} (${size}) to bag!`);
+        }
+
+        // Update Quantity in Cart
+        function updateCartQty(key, delta) {
+            const itemIndex = cart.findIndex(item => item.key === key);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].qty += delta;
+            if (cart[itemIndex].qty <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        // Remove Item from Cart
+        function removeCartItem(key) {
+            cart = cart.filter(item => item.key !== key);
+            updateCartUI();
+        }
+
+        // Render Cart Drawer UI
+        function updateCartUI() {
+            const badge = document.getElementById("cart-badge");
+            const container = document.getElementById("cart-items-container");
+            const checkoutSection = document.getElementById("checkout-section");
+            const footer = document.getElementById("cart-footer");
+            const successBox = document.getElementById("order-success-box");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 space-y-3">
+                        <div class="w-16 h-16 rounded-2xl bg-alpha-card border border-alpha-border flex items-center justify-center mx-auto text-2xl text-alpha-muted">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="font-bold text-white">Your Alpha Bag is Empty</p>
+                        <p class="text-xs text-alpha-muted max-w-xs mx-auto">Explore our heavyweight 220 GSM streetwear collection and pick your fit.</p>
+                        <button onclick="toggleCart(false)" class="mt-2 bg-alpha-accent text-black font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider">
+                            Browse Tees
+                        </button>
+                    </div>
+                `;
+                checkoutSection.classList.add("hidden");
+                footer.classList.add("hidden");
+                successBox.classList.add("hidden");
+                return;
+            }
+
+            // Render Items
+            container.innerHTML = cart.map(item => `
+                <div class="bg-alpha-card border border-alpha-border rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-alpha-accent text-black text-[10px] font-extrabold px-2 py-0.5 rounded-md">${item.size}</span>
+                            <h4 class="font-bold text-white text-sm truncate">${item.name}</h4>
+                        </div>
+                        <p class="text-xs text-alpha-accent font-semibold mt-1">${formatLKR(item.price)} each</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center bg-alpha-black border border-alpha-border rounded-xl overflow-hidden">
+                            <button onclick="updateCartQty('${item.key}', -1)" class="px-2.5 py-1.5 text-xs text-alpha-muted hover:text-white">-</button>
+                            <span class="px-2 text-xs font-bold text-white">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.key}', 1)" class="px-2.5 py-1.5 text-xs text-alpha-muted hover:text-white">+</button>
+                        </div>
+                        <button onclick="removeCartItem('${item.key}')" aria-label="Remove item" class="text-alpha-muted hover:text-rose-500 p-1.5 text-xs">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Calculate Totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shipping = subtotal >= 8500 ? 0 : 400; // Free delivery over Rs. 8,500
+            const total = subtotal + shipping;
+
+            document.getElementById("cart-subtotal").textContent = formatLKR(subtotal);
+            document.getElementById("cart-shipping").textContent = shipping === 0 ? "FREE" : formatLKR(shipping);
+            document.getElementById("cart-total").textContent = formatLKR(total);
+
+            checkoutSection.classList.remove("hidden");
+            footer.classList.remove("hidden");
+        }
+
+        // Process Order (WhatsApp Pre-filled Link or On-Page Confirmation)
+        function processOrder(mode) {
+            if (cart.length === 0) return;
+
+            const name = document.getElementById("cust-name").value.trim();
+            const phone = document.getElementById("cust-phone").value.trim();
+            const city = document.getElementById("cust-city").value.trim();
+            const address = document.getElementById("cust-address").value.trim();
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+            if (!name || !phone || !city || !address) {
+                showToast("Please fill in your Name, Phone, City, and Address.", true);
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shipping = subtotal >= 8500 ? 0 : 400;
+            const total = subtotal + shipping;
+            const orderId = "ALP-" + Math.floor(100000 + Math.random() * 900000);
+
+            // Build Formatted Order Summary Message
+            const itemLines = cart.map((item, idx) => 
+                `${idx + 1}. ${item.name} [Size: ${item.size}] x${item.qty} - ${formatLKR(item.price * item.qty)}`
+            ).join("\n");
+
+            const whatsappMessage = 
+`*NEW ORDER - ALPHA CLOTHING* 🔥
+Order ID: #${orderId}
+
+*ITEMS ORDERED:*
+${itemLines}
+
+Subtotal: ${formatLKR(subtotal)}
+Delivery: ${shipping === 0 ? "FREE" : formatLKR(shipping)}
+*TOTAL PAYABLE: ${formatLKR(total)}*
+Payment: ${paymentMethod}
+
+*DELIVERY DETAILS:*
+Name: ${name}
+Phone: ${phone}
+City: ${city}
+Address: ${address}`;
+
+            const encodedMsg = encodeURIComponent(whatsappMessage);
+            const waUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodedMsg}`;
+
+            // Show On-Page Confirmation Card
+            const successBox = document.getElementById("order-success-box");
+            const summaryText = document.getElementById("order-summary-text");
+            const waDirectLink = document.getElementById("whatsapp-direct-link");
+
+            summaryText.innerHTML = `Order <strong>#${orderId}</strong> for <strong>${name}</strong> (${city}) totaling <strong class="text-alpha-accent">${formatLKR(total)}</strong> via <strong>${paymentMethod}</strong> is ready.`;
+            waDirectLink.href = waUrl;
+            successBox.classList.remove("hidden");
+
+            if (mode === "whatsapp") {
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            } else {
+                showToast(`Order #${orderId} confirmed!`);
+            }
+        }
+
+        // Clear Bag After Order Completion
+        function resetAfterOrder() {
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+        }
+
+        // Toggle Cart Drawer Open/Close
+        function toggleCart(open) {
+            const drawer = document.getElementById("cart-drawer");
+            const backdrop = document.getElementById("cart-backdrop");
+
+            if (open) {
+                backdrop.classList.remove("hidden");
+                setTimeout(() => {
+                    backdrop.classList.remove("opacity-0");
+                    drawer.classList.remove("translate-x-full");
+                }, 10);
+            } else {
+                backdrop.classList.add("opacity-0");
+                drawer.classList.add("translate-x-full");
+                setTimeout(() => {
+                    backdrop.classList.add("hidden");
+                }, 350);
+            }
+        }
+
+        // Size Guide Modal Controls
+        function openSizeModal() {
+            const modal = document.getElementById("size-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeSizeModal() {
+            const modal = document.getElementById("size-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Custom Toast Message Helper
+        let toastTimeout;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast-notification");
+            const toastMsg = document.getElementById("toast-message");
+            const toastIcon = document.getElementById("toast-icon");
+
+            toastMsg.textContent = message;
+            toastIcon.className = isError 
+                ? "fa-solid fa-circle-exclamation text-rose-500" 
+                : "fa-solid fa-circle-check text-alpha-accent";
+
+            toast.classList.remove("opacity-0", "translate-y-4");
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 3000);
+        }
+
+        // Initialize Page
+        window.addEventListener("DOMContentLoaded", () => {
+            renderProducts("all");
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
